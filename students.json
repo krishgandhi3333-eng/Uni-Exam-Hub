@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1",
+    "enrollmentNumber": "EN12345",
+    "password": "password123",
+    "name": "Alice Smith"
+  },
+  {
+    "id": "2",
+    "enrollmentNumber": "EN67890",
+    "password": "password456",
+    "name": "Bob Jones"
+  }
+]

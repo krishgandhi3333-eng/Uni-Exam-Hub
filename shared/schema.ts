@@ -1,18 +1,27 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+export const studentSchema = z.object({
+  id: z.string(),
+  enrollmentNumber: z.string(),
+  password: z.string(),
+  name: z.string(),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
+export const examSchema = z.object({
+  id: z.string(),
+  studentId: z.string(),
+  subject: z.string(),
+  date: z.string(), // Format: YYYY-MM-DD
+  time: z.string(), // e.g., 10:00 AM - 01:00 PM
+  roomNumber: z.string(),
+  seatNumber: z.string(),
 });
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+export const loginRequestSchema = z.object({
+  enrollmentNumber: z.string().min(1, "Enrollment number is required"),
+  password: z.string().min(1, "Password is required"),
+});
+
+export type Student = z.infer<typeof studentSchema>;
+export type Exam = z.infer<typeof examSchema>;
+export type LoginRequest = z.infer<typeof loginRequestSchema>;

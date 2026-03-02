@@ -1,0 +1,38 @@
+[
+  {
+    "id": "1",
+    "studentId": "1",
+    "subject": "Advanced Mathematics",
+    "date": "2026-03-10",
+    "time": "10:00 AM - 01:00 PM",
+    "roomNumber": "Room 402",
+    "seatNumber": "A-15"
+  },
+  {
+    "id": "2",
+    "studentId": "1",
+    "subject": "Computer Networks",
+    "date": "2026-03-15",
+    "time": "02:00 PM - 05:00 PM",
+    "roomNumber": "Hall B",
+    "seatNumber": "C-12"
+  },
+  {
+    "id": "3",
+    "studentId": "2",
+    "subject": "Physics II",
+    "date": "2026-03-05",
+    "time": "09:00 AM - 12:00 PM",
+    "roomNumber": "Room 101",
+    "seatNumber": "B-05"
+  },
+  {
+    "id": "4",
+    "studentId": "1",
+    "subject": "Software Engineering",
+    "date": "2026-03-20",
+    "time": "10:00 AM - 01:00 PM",
+    "roomNumber": "Room 305",
+    "seatNumber": "A-01"
+  }
+]

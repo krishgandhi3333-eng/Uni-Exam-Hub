@@ -1,38 +1,43 @@
-import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
+import fs from "fs/promises";
+import path from "path";
+import { Student, Exam } from "@shared/schema";
 
-// modify the interface with any CRUD methods
-// you might need
+const STUDENTS_FILE = path.join(process.cwd(), "students.json");
+const EXAMS_FILE = path.join(process.cwd(), "exams.json");
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  getStudentByEnrollment(enrollmentNumber: string): Promise<Student | undefined>;
+  getStudentById(id: string): Promise<Student | undefined>;
+  getExamsForStudent(studentId: string): Promise<Exam[]>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-
-  constructor() {
-    this.users = new Map();
+export class JsonStorage implements IStorage {
+  private async readJson<T>(filePath: string): Promise<T[]> {
+    try {
+      const data = await fs.readFile(filePath, "utf-8");
+      return JSON.parse(data);
+    } catch (error) {
+      if ((error as any).code === "ENOENT") {
+        return [];
+      }
+      throw error;
+    }
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+  async getStudentByEnrollment(enrollmentNumber: string): Promise<Student | undefined> {
+    const students = await this.readJson<Student>(STUDENTS_FILE);
+    return students.find((s) => s.enrollmentNumber === enrollmentNumber);
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+  async getStudentById(id: string): Promise<Student | undefined> {
+    const students = await this.readJson<Student>(STUDENTS_FILE);
+    return students.find((s) => s.id === id);
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+  async getExamsForStudent(studentId: string): Promise<Exam[]> {
+    const exams = await this.readJson<Exam>(EXAMS_FILE);
+    return exams.filter((e) => e.studentId === studentId);
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new JsonStorage();
